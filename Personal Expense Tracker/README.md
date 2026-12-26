@@ -1,31 +1,52 @@
-# Ledger — Personal Expense Tracker
+# 💰 Ledger — Personal Expense Tracker
 
-A full-stack, local-first expense manager built with Python, FastAPI, SQLite, React and Vite. Record, update, review, and delete expenses through a responsive dashboard.
+A full-stack expense management application built with React, FastAPI, and SQLite. Track daily spending, manage expense records, and visualize spending patterns from a responsive dashboard.
 
-## Features
+## 🚀 Live Demo
 
-- Add, edit, view and delete expenses (with deletion confirmation).
-- Dashboard with total spending, number of transactions and average expense.
-- Category breakdown and monthly spending reports.
-- Filter all views by month, category and search text.
-- Export matching expenses to CSV.
-- Persistent local SQLite storage.
-- Validated inputs, parameterized SQL, rollback on database errors, detailed server logging and user-facing error messages.
-- Integer paise storage to avoid floating-point loss in the database.
+- **[Open Expense Tracker](https://mini-projects-a5nr.onrender.com)**
+- **[Swagger API Documentation](https://mini-projects-a5nr.onrender.com/docs)**
+- **[Backend Health Check](https://mini-projects-a5nr.onrender.com/api/health)**
 
-## Architecture
 
-```text
-React (Vite)  -->  FastAPI REST API  -->  SQLite
-localhost:5173    localhost:8000        backend/expenses.db
+## ✨ Features
+
+- Add, view, update, and delete expenses.
+- View total spending, transaction count, and average expense.
+- Analyze category-wise and monthly spending.
+- Search and filter transactions.
+- Export filtered expenses to CSV.
+- Responsive desktop and mobile interface.
+- Input validation and exception handling.
+- SQLite database with amounts stored as integer paise.
+- Docker-based deployment on Render.
+
+## 🛠️ Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, Vite, CSS |
+| Backend | Python, FastAPI, Uvicorn |
+| Database | SQLite |
+| Validation | Pydantic |
+| Testing | Python unittest |
+| Deployment | Docker, Render |
+| Version control | Git, GitHub |
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    A[React Dashboard] -->|REST API / JSON| B[FastAPI]
+    B -->|SQL Queries| C[(SQLite)]
 ```
 
-The Vite development proxy forwards requests from /api to FastAPI. Reports are calculated in the frontend using the API data.
+The deployed FastAPI service serves the compiled React frontend and the REST API from the same domain.
 
-## Project structure
+## 📂 Project Structure
 
 ```text
-expense-tracker/
+Personal Expense Tracker/
 ├── backend/
 │   ├── main.py
 │   ├── requirements.txt
@@ -38,55 +59,49 @@ expense-tracker/
 │   ├── package.json
 │   ├── package-lock.json
 │   └── vite.config.js
+├── Dockerfile
+├── .dockerignore
 ├── .gitignore
 └── README.md
 ```
 
-## Requirements
+The database is created automatically when the backend starts.
 
-- Python 3.10 or later
-- Node.js 20 or later and npm
-- Two VS Code terminals
+## ⚙️ Run Locally
 
-## Run locally (Windows PowerShell)
+Requirements: Python 3.10+, Node.js 20+, and npm.
 
-Extract the ZIP, open the expense-tracker folder in VS Code.
+Open the project folder in VS Code.
 
-### Terminal 1 — backend
+### Terminal 1 — Backend (Windows PowerShell)
 
 ```powershell
 cd backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
+.\.venv\Scripts\python.exe -m uvicorn main:app --reload
 ```
 
-Using the virtual environment's Python directly avoids PowerShell activation-policy issues.
+Backend: http://127.0.0.1:8000
 
-API docs: http://127.0.0.1:8000/docs
+### Terminal 2 — Frontend
 
-### Terminal 2 — frontend
-
-Open another terminal at the expense-tracker root:
-
-```powershell
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 (or the URL printed by Vite). Keep both terminals running.
+Open http://localhost:5173 or the URL printed by Vite. Keep both terminals running.
 
-For Linux/macOS substitute `.venv/bin/python` for the Windows virtual environment executable.
+## 🔌 REST API
 
-## API endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/health | Health check |
-| GET | /api/expenses | List all expenses |
-| POST | /api/expenses | Add an expense |
-| PUT | /api/expenses/{id} | Replace expense details |
+| Method | Endpoint | Operation |
+| --- | --- | --- |
+| GET | /api/health | Check API status |
+| GET | /api/expenses | List expenses |
+| POST | /api/expenses | Create an expense |
+| PUT | /api/expenses/{id} | Update an expense |
 | DELETE | /api/expenses/{id} | Delete an expense |
 
 Example request body:
@@ -100,31 +115,29 @@ Example request body:
 }
 ```
 
-Amounts are returned as decimal strings; values in SQLite are stored as integer paise. The database and its table are created automatically when the backend starts. The dashboard begins empty; add your own expenses. This standalone project creates a new database/table rather than importing the earlier command-line tracker.
+## 🌐 Deployment
 
-## Testing
+The application is configured for a single Render Web Service using Docker. Docker builds the React frontend, installs Python dependencies, and runs FastAPI. Both the frontend and API use the same public URL.
 
-From the backend directory, with the virtual environment created:
+## ⚠️ Limitations
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install httpx
-.\.venv\Scripts\python.exe -m unittest -v test_api
-```
+- The current application is a single-user demonstration without authentication.
+- On Render's free plan, SQLite data can be lost when the service restarts, spins down, or redeploys.
+- Use sample expenses only on the public demo.
+- For production use, implement authentication, authorization, and durable database storage.
 
-The tests use a temporary database, not your actual expense data. To validate the frontend build, run `npm run build` in frontend.
+## 🔮 Future Enhancements
 
-## Troubleshooting
+- User registration and login.
+- PostgreSQL database integration.
+- Budget goals and spending alerts.
+- Recurring expenses.
+- Advanced financial reports.
 
-- API error: ensure the backend terminal is still running on port 8000.
-- npm not recognized: install Node.js, then reopen VS Code.
-- Port occupied: stop the conflicting process or update both the backend port and the proxy in vite.config.js.
-- Database errors: see the backend terminal for the full traceback; verify the backend directory is writable.
-- If installation fails, verify the internet connection and Python/Node versions.
+## 👨‍💻 Author
 
-## Limitations
+**Mukkamalla Vishnu Vardhan Reddy**
 
-This is a single-user, local learning project. It does not have account authentication, cloud sync or bank integration. Do not expose it directly to the public internet without adding authentication, authorization, HTTPS and deployment protections. Reports cover the currently selected filters; CSV exports only matching transactions. Back up the SQLite database when the server is stopped.
+B.Tech — Computer Science and Engineering
 
-## Author
-
-Mukkamalla Vishnu Vardhan Reddy — B.Tech CSE
+[GitHub Repository](https://github.com/reddymvishnu45-oss/Mini-Projects)
