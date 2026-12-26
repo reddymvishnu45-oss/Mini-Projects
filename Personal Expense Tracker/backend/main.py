@@ -7,6 +7,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -122,3 +123,13 @@ def delete_expense(expense_id: int):
         cursor = conn.execute("DELETE FROM transactions WHERE id=?", (expense_id,))
         if not cursor.rowcount:
             raise HTTPException(404, "Expense not found.")
+
+
+frontend_path = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+
+if frontend_path.exists():
+    app.mount(
+        "/",
+        StaticFiles(directory=frontend_path, html=True),
+        name="frontend"
+    )
