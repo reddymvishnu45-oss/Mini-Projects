@@ -10,7 +10,7 @@ These two projects are deployed as public web applications. Each can also be run
 
 | Project | Description | Technology | Live application |
 | --- | --- | --- | --- |
-| [💰 Personal Expense Tracker (Ledger)](./Personal%20Expense%20Tracker/) | Manage expenses, analyze monthly and category-wise spending, and export transaction reports. | React, FastAPI, SQLite, Docker | [Open Ledger]((https://mini-projects-a5nr.onrender.com)) |
+| [💰 Personal Expense Tracker (Ledger)](./Personal%20Expense%20Tracker/) | Manage expenses, analyze monthly and category-wise spending, and export transaction reports. | React, FastAPI, SQLite, Docker | [Open Ledger](https://mini-projects-a5nr.onrender.com) |
 | [🔍 Python Code Analyzer (CodeLens)](./Python%20Code%20Analyzer/) | Upload Python files or ZIP projects, analyze AST-based code metrics, visualize function complexity, and download a detailed report. | Python, Streamlit, pandas, AST | [Open CodeLens](https://pythonanalyzer.streamlit.app/) |
 
 > **Before publishing this README:** Replace the two example deployment links above with your actual public application URLs.
