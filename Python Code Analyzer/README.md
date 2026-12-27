@@ -98,7 +98,7 @@ pandas
 streamlit run main.py
 ```
 
-Open the local URL displayed in the terminal, typically http://localhost:8501.
+Open the URL displayed in the terminal, typically https://pythonanalyzer.streamlit.app/
 
 1. Upload one or more Python files, or a ZIP archive containing a project.
 2. Click **Analyze Code**.
